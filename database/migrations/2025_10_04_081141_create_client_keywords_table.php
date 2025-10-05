@@ -6,13 +6,16 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-   public function up(): void
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
     {
         Schema::create('client_keywords', function (Blueprint $table) {
             $table->id();
             $table->foreignId('client_id')->constrained()->onDelete('cascade');
             $table->foreignId('keyword_id')->constrained()->onDelete('cascade');
-            $table->json('tracked_domains'); // ['example.com', 'www.example.com']
+            // tracked_domains ENTFERNT - jetzt eigene Tabelle!
             $table->boolean('is_active')->default(true);
             $table->timestamps();
             $table->softDeletes();
@@ -21,6 +24,9 @@ return new class extends Migration
         });
     }
 
+    /**
+     * Reverse the migrations.
+     */
     public function down(): void
     {
         Schema::dropIfExists('client_keywords');
