@@ -2,9 +2,10 @@
 
 namespace Database\Factories;
 
-use App\Models\Keyword;
 use App\Models\SerpSnapshot;
+use App\Models\Keyword;
 use Illuminate\Database\Eloquent\Factories\Factory;
+use Carbon\Carbon;
 
 class SerpSnapshotFactory extends Factory
 {
@@ -12,33 +13,13 @@ class SerpSnapshotFactory extends Factory
 
     public function definition(): array
     {
+        $snapshotDate = $this->faker->dateTimeBetween('-90 days', 'now');
+        
         return [
             'keyword_id' => Keyword::factory(),
-            'snapshot_date' => now()->toDateString(),
-            'fetched_at' => now(),
-            'total_results' => fake()->numberBetween(10000, 5000000),
+            'snapshot_date' => $snapshotDate,
+            'fetched_at' => Carbon::instance($snapshotDate)->addMinutes($this->faker->numberBetween(1, 30)),
+            'total_results' => $this->faker->numberBetween(80, 120), // Wird später überschrieben
         ];
-    }
-
-    /**
-     * Factory State: Für ein bestimmtes Datum
-     */
-    public function forDate(string $date): static
-    {
-        return $this->state(fn (array $attributes) => [
-            'snapshot_date' => $date,
-            'fetched_at' => $date . ' 03:00:00',
-        ]);
-    }
-
-    /**
-     * Factory State: Gestern
-     */
-    public function yesterday(): static
-    {
-        return $this->state(fn (array $attributes) => [
-            'snapshot_date' => now()->subDay()->toDateString(),
-            'fetched_at' => now()->subDay()->setTime(3, 0, 0),
-        ]);
     }
 }
