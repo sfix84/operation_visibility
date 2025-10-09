@@ -35,4 +35,26 @@ return [
         ],
     ],
 
+
+        /*
+    |--------------------------------------------------------------------------
+    | DataForSEO API Konfiguration
+    |--------------------------------------------------------------------------
+    |
+    | Hier konfigurierst du den Zugang zur DataForSEO API.
+    | Melde dich bei dataforseo.com an und hole dir deine Zugangsdaten!
+    |
+    */
+    'dataforseo' => [
+        // Deine Login-Daten von DataForSEO
+        'login' => env('DATAFORSEO_LOGIN', 'sascha@saschafix.de'),
+        'password' => env('DATAFORSEO_PASSWORD', '83a38306b2a9132f'),
+        
+        // true = Sandbox (kostenlos, Testdaten)
+        // false = Production (kostet Geld, echte Daten)
+        'sandbox' => env('DATAFORSEO_SANDBOX', true),
+    ],
+
+
+
 ];
