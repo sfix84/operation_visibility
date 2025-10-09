@@ -1,40 +1,38 @@
 <?php
 
 namespace App\Models;
-
+use Illuminate\Database\Eloquent\Factories\HasFactory;  
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-class RankingSummary extends Model
+class Ranking extends Model
 {
     // KEIN SoftDeletes! Historische Daten werden archiviert, nicht gelöscht
+    use HasFactory;
+    
+    // WICHTIG: Rankings-Tabelle hat keine timestamps!
+    public $timestamps = false;
     
     protected $fillable = [
-        'client_id',
-        'keyword_id',
-        'snapshot_date',
+        'serp_snapshot_id',
         'position',
         'url',
-        'position_change',
+        'domain',
+        'title',
+        'description',
+        'type',
+        'extra_data',
     ];
     
     protected $casts = [
-        'snapshot_date' => 'date',
+        'extra_data' => 'array',
     ];
     
     /**
-     * Relationship: Gehört zu einem Client
+     * Relationship: Gehört zu einem SERP Snapshot
      */
-    public function client(): BelongsTo
+    public function serpSnapshot(): BelongsTo
     {
-        return $this->belongsTo(Client::class);
-    }
-    
-    /**
-     * Relationship: Gehört zu einem Keyword
-     */
-    public function keyword(): BelongsTo
-    {
-        return $this->belongsTo(Keyword::class);
+        return $this->belongsTo(SerpSnapshot::class);
     }
 }

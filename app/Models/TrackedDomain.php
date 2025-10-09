@@ -2,13 +2,18 @@
 
 namespace App\Models;
 
+use App\Observers\TrackedDomainObserver;
+use Illuminate\Database\Eloquent\Factories\HasFactory;  
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 
+#[ObservedBy([TrackedDomainObserver::class])]
 class TrackedDomain extends Model
 {
     use SoftDeletes;
+    use HasFactory;
     
     protected $fillable = [
         'client_keyword_id',
